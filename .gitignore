@@ -1,0 +1,19 @@
+# Java
+*.class
+*.jar
+out/
+build/
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos temporarios
+*.log
+*.tmp
+*~
