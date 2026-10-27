@@ -41,7 +41,7 @@ O comando de teste compara cada implementacao com `Arrays.sort`. Esse método e 
 
 ## Coleta inicial de tempos
 
-O executor abaixo mede os sete algoritmos baseados em comparação. Ele faz aquecimentos antes da coleta, usa a mesma entrada para todos os algoritmos de uma configuracao e mede somente o trecho de ordenação.
+Os executores realizam 30 aquecimentos antes da coleta, usam a mesma entrada para todos os algoritmos de uma configuração e medem somente o trecho de ordenação.
 
 ```bash
 java -cp out acd.tp1.experimentos.ExecutorExperimentosComparacao --rapido

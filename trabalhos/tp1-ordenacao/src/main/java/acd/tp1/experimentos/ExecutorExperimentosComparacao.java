@@ -16,7 +16,7 @@ import java.util.function.Consumer;
  */
 public final class ExecutorExperimentosComparacao {
     private static final long SEMENTE = 20261022L;
-    private static final int AQUECIMENTOS = 3;
+    private static final int AQUECIMENTOS = 30;
 
     private static final List<Algoritmo> ALGORITMOS = List.of(
         new Algoritmo("bubble_sort", Ordenadores::bubbleSort),

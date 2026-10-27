@@ -11,7 +11,7 @@ import java.util.Random;
 
 public final class ExecutorExperimentosLineares {
     private static final long SEMENTE = 20261027L;
-    private static final int AQUECIMENTOS = 3;
+    private static final int AQUECIMENTOS = 30;
 
     private ExecutorExperimentosLineares() {
     }
