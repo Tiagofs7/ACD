@@ -1,4 +1,4 @@
-package br.edu.unipampa.acd.tp1.ordenacao;
+package acd.tp1.ordenacao;
 
 import java.util.Arrays;
 

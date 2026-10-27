@@ -1,6 +1,6 @@
-package br.edu.unipampa.acd.tp1.experimentos;
+package acd.tp1.experimentos;
 
-import br.edu.unipampa.acd.tp1.ordenacao.OrdenadoresLineares;
+import acd.tp1.ordenacao.OrdenadoresLineares;
 
 import java.io.BufferedWriter;
 import java.io.IOException;

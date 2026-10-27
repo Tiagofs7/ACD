@@ -1,10 +1,7 @@
-package br.edu.unipampa.acd.tp1.ordenacao;
+package acd.tp1.ordenacao;
 
 import java.util.Arrays;
 
-/**
- * Implementacoes de algoritmos de ordenacao baseados em comparacao.
- */
 public final class Ordenadores {
     private Ordenadores() {
     }

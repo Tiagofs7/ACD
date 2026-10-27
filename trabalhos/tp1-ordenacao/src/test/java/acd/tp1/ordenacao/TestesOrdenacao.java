@@ -1,10 +1,7 @@
-package br.edu.unipampa.acd.tp1.ordenacao;
+package acd.tp1.ordenacao;
 
 import java.util.Arrays;
 
-/**
- * Testes de corretude executados sem bibliotecas externas.
- */
 public final class TestesOrdenacao {
     private static final Integer[][] CASOS_DE_TESTE = {
         {1, 2, 3, 4, 5, 6},
