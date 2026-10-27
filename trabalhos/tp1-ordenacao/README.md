@@ -33,7 +33,8 @@ Na pasta `trabalhos/tp1-ordenacao`, execute:
 
 ```bash
 javac -d out $(find src/main/java src/test/java -name "*.java")
-java -cp out br.edu.unipampa.acd.tp1.ordenacao.TestesOrdenacao
+java -cp out acd.tp1.ordenacao.TestesOrdenacao
+java -cp out acd.tp1.ordenacao.TestesOrdenadoresLineares
 ```
 
 O comando de teste compara cada implementacao com `Arrays.sort`. Esse método e usado apenas como referencia de corretude, nunca como implementacao dos algoritmos solicitados.
@@ -43,10 +44,16 @@ O comando de teste compara cada implementacao com `Arrays.sort`. Esse método e 
 O executor abaixo mede os sete algoritmos baseados em comparação. Ele faz aquecimentos antes da coleta, usa a mesma entrada para todos os algoritmos de uma configuracao e mede somente o trecho de ordenação.
 
 ```bash
-java -cp out br.edu.unipampa.acd.tp1.experimentos.ExecutorExperimentosComparacao --rapido
+java -cp out acd.tp1.experimentos.ExecutorExperimentosComparacao --rapido
+java -cp out acd.tp1.experimentos.ExecutorExperimentosLineares --rapido
 ```
 
-O modo `--rapido` serve apenas para validar o fluxo. Sem esse argumento, sao executadas dez repetições para vetores de 1.000, 5.000 e 10.000 elementos, gerando `dados/brutos/tempos-comparacao.csv`. Antes da coleta final, os tamanhos devem ser discutidos e ajustados conforme o tempo de execução da maquina.
+O modo `--rapido` serve apenas para validar o fluxo e utiliza três repetições, portanto seus dados não fazem parte dos resultados finais. Sem esse argumento, são executadas dez repetições por configuração. O executor de comparação utiliza vetores de 1.000, 5.000 e 10.000 elementos, enquanto o executor dos algoritmos lineares utiliza vetores de 1.000, 10.000, 100.000 e 1.000.000 de elementos.
+
+Os dados são gravados em:
+
+- `dados/brutos/tempos-comparacao.csv`;
+- `dados/brutos/tempos-lineares.csv`.
 
 ## Restrições dos algoritmos lineares
 
@@ -58,8 +65,8 @@ O modo `--rapido` serve apenas para validar o fluxo. Sem esse argumento, sao exe
 
 - [x] Estrutura inicial do projeto
 - [x] Testes de corretude para os algoritmos implementados
-- [ ] Implementar os demais algoritmos de comparação
-- [ ] Implementar Counting, Radix e Bucket Sort
-- [ ] Criar executor de experimentos
-- [ ] Coletar tempos e gerar gráficos
+- [x] Implementar os sete algoritmos de comparação
+- [x] Implementar Counting, Radix e Bucket Sort
+- [x] Criar os executores de experimentos
+- [ ] Coletar os tempos definitivos e gerar gráficos
 - [ ] Elaborar relatorio e apresentação
