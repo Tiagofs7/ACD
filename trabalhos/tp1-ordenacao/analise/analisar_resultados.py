@@ -206,7 +206,8 @@ def salvar_boxplot(registros, algoritmos, tamanho, configuracao, caminho, titulo
             and registro["tamanho"] == tamanho
             and registro["configuracao"] == configuracao
         ]
-        series.append(valores)
+        mediana = statistics.median(valores)
+        series.append([(valor / mediana - 1) * 100 for valor in valores])
         rotulos.append(NOMES[algoritmo].replace(" Sort", ""))
 
     fig, eixo = plt.subplots(figsize=(8.5, 5.2))
@@ -214,8 +215,9 @@ def salvar_boxplot(registros, algoritmos, tamanho, configuracao, caminho, titulo
     for caixa, algoritmo in zip(caixas["boxes"], algoritmos):
         caixa.set_facecolor(CORES[algoritmo])
         caixa.set_alpha(0.65)
+    eixo.axhline(0, color="#64748b", linestyle="--", linewidth=1)
     eixo.set_title(titulo)
-    eixo.set_ylabel("Tempo (ms)")
+    eixo.set_ylabel("Diferença em relação à mediana (%)")
     eixo.grid(True, axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(caminho, bbox_inches="tight")
@@ -273,7 +275,7 @@ def main():
         1_000_000,
         "aleatoria",
         graficos / "boxplot-comparacao-aleatoria-1000000.png",
-        "Dispersão dos tempos em n = 1.000.000",
+        "Variação das 35 medições em n = 1.000.000",
     )
     salvar_linhas(
         resumo_lineares,
