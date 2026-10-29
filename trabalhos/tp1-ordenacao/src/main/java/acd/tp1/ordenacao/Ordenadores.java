@@ -166,16 +166,33 @@ public final class Ordenadores {
     }
 
     private static <T extends Comparable<? super T>> void quickSort(T[] vetor, int inicio, int fim) {
-        if (inicio >= fim) {
-            return;
-        }
+        while (inicio < fim) {
+            int pivo = particionar(vetor, inicio, fim);
 
-        int pivo = particionar(vetor, inicio, fim);
-        quickSort(vetor, inicio, pivo - 1);
-        quickSort(vetor, pivo + 1, fim);
+            if (pivo - inicio < fim - pivo) {
+                quickSort(vetor, inicio, pivo - 1);
+                inicio = pivo + 1;
+            } else {
+                quickSort(vetor, pivo + 1, fim);
+                fim = pivo - 1;
+            }
+        }
     }
 
     private static <T extends Comparable<? super T>> int particionar(T[] vetor, int inicio, int fim) {
+        int meio = inicio + (fim - inicio) / 2;
+
+        if (vetor[inicio].compareTo(vetor[meio]) > 0) {
+            trocar(vetor, inicio, meio);
+        }
+        if (vetor[inicio].compareTo(vetor[fim]) > 0) {
+            trocar(vetor, inicio, fim);
+        }
+        if (vetor[meio].compareTo(vetor[fim]) > 0) {
+            trocar(vetor, meio, fim);
+        }
+
+        trocar(vetor, meio, fim);
         T pivo = vetor[fim];
         int menor = inicio;
 

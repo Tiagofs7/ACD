@@ -21,7 +21,7 @@ public final class ExecutorExperimentosLineares {
         int[] tamanhos = modoRapido
             ? new int[] {100, 1_000}
             : new int[] {1_000, 10_000, 100_000, 1_000_000};
-        int repeticoes = modoRapido ? 3 : 10;
+        int repeticoes = modoRapido ? 3 : 35;
         Path arquivoSaida = Path.of("dados", "brutos", "tempos-lineares.csv");
 
         Files.createDirectories(arquivoSaida.getParent());

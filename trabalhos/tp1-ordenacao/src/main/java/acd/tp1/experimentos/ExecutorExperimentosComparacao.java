@@ -19,13 +19,13 @@ public final class ExecutorExperimentosComparacao {
     private static final int AQUECIMENTOS = 30;
 
     private static final List<Algoritmo> ALGORITMOS = List.of(
-        new Algoritmo("bubble_sort", Ordenadores::bubbleSort),
-        new Algoritmo("insertion_sort", Ordenadores::insertionSort),
-        new Algoritmo("selection_sort", Ordenadores::selectionSort),
-        new Algoritmo("shell_sort", Ordenadores::shellSort),
-        new Algoritmo("heap_sort", Ordenadores::heapSort),
-        new Algoritmo("merge_sort", Ordenadores::mergeSort),
-        new Algoritmo("quick_sort", Ordenadores::quickSort)
+        new Algoritmo("bubble_sort", Ordenadores::bubbleSort, 100_000),
+        new Algoritmo("insertion_sort", Ordenadores::insertionSort, 100_000),
+        new Algoritmo("selection_sort", Ordenadores::selectionSort, 100_000),
+        new Algoritmo("shell_sort", Ordenadores::shellSort, 1_000_000),
+        new Algoritmo("heap_sort", Ordenadores::heapSort, 1_000_000),
+        new Algoritmo("merge_sort", Ordenadores::mergeSort, 1_000_000),
+        new Algoritmo("quick_sort", Ordenadores::quickSort, 1_000_000)
     );
 
     private ExecutorExperimentosComparacao() {
@@ -33,8 +33,10 @@ public final class ExecutorExperimentosComparacao {
 
     public static void main(String[] args) throws IOException {
         boolean modoRapido = Arrays.asList(args).contains("--rapido");
-        int[] tamanhos = modoRapido ? new int[] {100, 1_000} : new int[] {1_000, 5_000, 10_000};
-        int repeticoes = modoRapido ? 3 : 10;
+        int[] tamanhos = modoRapido
+            ? new int[] {100, 1_000}
+            : new int[] {1_000, 5_000, 10_000, 100_000, 1_000_000};
+        int repeticoes = modoRapido ? 3 : 35;
         Path arquivoSaida = Path.of("dados", "brutos", "tempos-comparacao.csv");
 
         Files.createDirectories(arquivoSaida.getParent());
@@ -48,6 +50,10 @@ public final class ExecutorExperimentosComparacao {
                     Integer[] original = gerarEntrada(tamanho, tipoEntrada, SEMENTE);
 
                     for (Algoritmo algoritmo : ALGORITMOS) {
+                        if (tamanho > algoritmo.tamanhoMaximo) {
+                            continue;
+                        }
+
                         aquecer(algoritmo, original);
 
                         for (int repeticao = 1; repeticao <= repeticoes; repeticao++) {
@@ -134,10 +140,12 @@ public final class ExecutorExperimentosComparacao {
     private static final class Algoritmo {
         private final String nome;
         private final Consumer<Integer[]> ordenar;
+        private final int tamanhoMaximo;
 
-        private Algoritmo(String nome, Consumer<Integer[]> ordenar) {
+        private Algoritmo(String nome, Consumer<Integer[]> ordenar, int tamanhoMaximo) {
             this.nome = nome;
             this.ordenar = ordenar;
+            this.tamanhoMaximo = tamanhoMaximo;
         }
     }
 }
