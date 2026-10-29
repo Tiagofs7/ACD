@@ -39,7 +39,7 @@ java -cp out acd.tp1.ordenacao.TestesOrdenadoresLineares
 
 O comando de teste compara cada implementacao com `Arrays.sort`. Esse método e usado apenas como referencia de corretude, nunca como implementacao dos algoritmos solicitados.
 
-## Coleta inicial de tempos
+## Coleta de tempos
 
 Os executores realizam 30 aquecimentos antes da coleta, usam a mesma entrada para todos os algoritmos de uma configuração e medem somente o trecho de ordenação.
 
@@ -48,12 +48,33 @@ java -cp out acd.tp1.experimentos.ExecutorExperimentosComparacao --rapido
 java -cp out acd.tp1.experimentos.ExecutorExperimentosLineares --rapido
 ```
 
-O modo `--rapido` serve apenas para validar o fluxo e utiliza três repetições, portanto seus dados não fazem parte dos resultados finais. Sem esse argumento, são executadas dez repetições por configuração. O executor de comparação utiliza vetores de 1.000, 5.000 e 10.000 elementos, enquanto o executor dos algoritmos lineares utiliza vetores de 1.000, 10.000, 100.000 e 1.000.000 de elementos.
+O modo `--rapido` serve apenas para validar o fluxo e utiliza três repetições, portanto seus dados não fazem parte dos resultados finais. Sem esse argumento, são executadas 35 repetições por configuração. Os tamanhos são divididos da seguinte forma:
+
+- Bubble, Insertion e Selection Sort: 1.000, 5.000, 10.000 e 100.000 elementos;
+- Shell, Heap, Merge e Quick Sort: 1.000, 5.000, 10.000, 100.000 e 1.000.000 de elementos;
+- Counting, Radix e Bucket Sort: 1.000, 10.000, 100.000 e 1.000.000 de elementos.
 
 Os dados são gravados em:
 
 - `dados/brutos/tempos-comparacao.csv`;
 - `dados/brutos/tempos-lineares.csv`.
+
+As coletas finais possuem 35 repetições por configuração:
+
+- 3.360 medições dos algoritmos baseados em comparação;
+- 1.260 medições dos algoritmos lineares;
+- 4.620 tempos individuais no total.
+
+## Gerando estatísticas e gráficos
+
+O script de análise calcula média, mediana, mínimo, máximo e desvio-padrão, além de gerar os gráficos usados no relatório.
+
+```bash
+python3 -m pip install matplotlib
+python3 analise/analisar_resultados.py
+```
+
+Os resumos são salvos em `dados/processados/` e as figuras em `graficos/`.
 
 ## Restrições dos algoritmos lineares
 
@@ -68,5 +89,14 @@ Os dados são gravados em:
 - [x] Implementar os sete algoritmos de comparação
 - [x] Implementar Counting, Radix e Bucket Sort
 - [x] Criar os executores de experimentos
-- [ ] Coletar os tempos definitivos e gerar gráficos
-- [ ] Elaborar relatorio e apresentação
+- [x] Coletar os tempos definitivos e gerar gráficos
+- [x] Elaborar relatorio e apresentação
+
+## Entregáveis
+
+- Código-fonte e testes em `src/`;
+- tempos individuais em `dados/brutos/`;
+- estatísticas em `dados/processados/`;
+- gráficos em `graficos/`;
+- relatório editável e PDF em `relatorio/`;
+- apresentação em `apresentacao/`.
