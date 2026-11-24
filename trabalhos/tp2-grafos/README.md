@@ -19,6 +19,8 @@ Isso permite comparar lista e matriz com exatamente o mesmo grafo. O arquivo
 - Busca em largura
 - Busca em profundidade
 - Ordenação topológica (dígrafos sem ciclos)
+- Dijkstra (caminho mínimo, pesos não negativos)
+- Bellman-Ford (caminho mínimo, aceita pesos negativos e detecta ciclos negativos alcançáveis)
 
 ## Testes
 
@@ -29,4 +31,5 @@ javac -d out src/main/java/acd/tp2/grafos/*.java src/main/java/acd/tp2/algoritmo
 java -cp out acd.tp2.grafos.TestesRepresentacoes
 java -cp out acd.tp2.algoritmos.TestesBuscas
 java -cp out acd.tp2.grafos.TestesLeitorGrafos
+java -cp out acd.tp2.algoritmos.TestesCaminhosMinimos
 ```
