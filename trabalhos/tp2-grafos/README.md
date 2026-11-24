@@ -21,18 +21,35 @@ Isso permite comparar lista e matriz com exatamente o mesmo grafo. O arquivo
 - Ordenação topológica (dígrafos sem ciclos)
 - Dijkstra (caminho mínimo, pesos não negativos)
 - Bellman-Ford (caminho mínimo, aceita pesos negativos e detecta ciclos negativos alcançáveis)
+- Kruskal e Prim (árvore geradora mínima em grafos não dirigidos)
+- Floyd-Warshall (caminhos mínimos entre todos os pares)
+- Ford-Fulkerson (fluxo máximo em dígrafos com capacidades não negativas)
 
 ## Testes
 
 Na pasta do TP2:
 
 ```bash
-javac -d out src/main/java/acd/tp2/grafos/*.java src/main/java/acd/tp2/algoritmos/*.java src/test/java/acd/tp2/grafos/*.java src/test/java/acd/tp2/algoritmos/*.java
+javac -d out src/main/java/acd/tp2/grafos/*.java src/main/java/acd/tp2/algoritmos/*.java src/main/java/acd/tp2/aplicacao/*.java src/test/java/acd/tp2/grafos/*.java src/test/java/acd/tp2/algoritmos/*.java src/test/java/acd/tp2/aplicacao/*.java
 java -cp out acd.tp2.grafos.TestesRepresentacoes
 java -cp out acd.tp2.algoritmos.TestesBuscas
 java -cp out acd.tp2.grafos.TestesLeitorGrafos
 java -cp out acd.tp2.algoritmos.TestesCaminhosMinimos
+java -cp out acd.tp2.algoritmos.TestesAlgoritmosRestantes
+java -cp out acd.tp2.aplicacao.TestesMenuGrafos
 ```
+
+## Menu de demonstração
+
+Na pasta `trabalhos/tp2-grafos`, após a compilação indicada acima, execute:
+
+```bash
+java -cp out acd.tp2.aplicacao.MenuGrafos
+```
+
+Escolha um dos nove algoritmos e a representação por lista ou matriz. Para cada
+opção, o programa apresenta um grafo pequeno, seu resultado e o tempo de
+execução. O tempo não inclui a criação nem a impressão do grafo.
 
 ## Experimento de caminhos mínimos
 
