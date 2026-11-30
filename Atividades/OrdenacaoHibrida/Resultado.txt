@@ -1,0 +1,15 @@
+RESULTADO DA ORDENACAO HIBRIDA
+Alunos: Tiago Saraçol e João Munhoz
+
+Compilacao: concluida sem erros.
+Execucao:
+Vetor vazio: [] - OK
+Um elemento: [7] - OK
+Desordenado: [1, 2, 3, 4, 5, 7, 8, 9] - OK
+Ja ordenado: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] - OK
+Ordem inversa: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] - OK
+Repetidos: [1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4] - OK
+Negativos e zero: [-10, -8, -3, -3, -1, 0, 0, 2, 5, 7, 8] - OK
+Limite de 10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] - OK
+Acima do limite: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] - OK
+
