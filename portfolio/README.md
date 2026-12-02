@@ -5,3 +5,5 @@ Neste diretorio vou registrar as atividades realizadas na disciplina, as dificul
 ## Registros
 
 - [TP1 - Algoritmos de ordenacao](tp1-ordenacao.md)
+- [TP2 - Grafos e caminhos minimos](tp2-grafos.md)
+- [Atividades da disciplina](atividades.md)
