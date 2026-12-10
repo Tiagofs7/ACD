@@ -1,16 +1,24 @@
-# Algoritmos e Classificacao de Dados
+# Algoritmos e Classificação de Dados (ACD)
 
-Repositorio usado para organizar as atividades, os trabalhos e o portfolio da disciplina de Algoritmos e Classificacao de Dados.
+Repositório das atividades, trabalhos práticos e registros de estudo da disciplina.
 
-## Organizacao
+## Organização
 
-- `Atividades/`: exercicios feitos durante a disciplina;
-- `trabalhos/`: trabalhos praticos e seus materiais;
-- `portfolio/`: registros do que foi desenvolvido e aprendido.
+| Pasta | Conteúdo |
+| --- | --- |
+| [Atividades](Atividades/) | Exercícios desenvolvidos durante o semestre. |
+| [trabalhos](trabalhos/) | Código, testes, dados e materiais de cada trabalho prático. |
+| [portfolio](portfolio/README.md) | Registros das atividades e do que foi aprendido. |
 
-## Trabalhos
+## Trabalhos práticos
 
-- [TP1 - Algoritmos de ordenacao](trabalhos/tp1-ordenacao/README.md)
-- [TP2 - Grafos](trabalhos/tp2-grafos/README.md)
-- [TP3 - Simulador de frete por CEP com Trie](trabalhos/tp3-arvores-tries/README.md)
+| Trabalho | O que foi feito |
+| --- | --- |
+| [TP1 - Ordenação](trabalhos/tp1-ordenacao/README.md) | Implementação de dez algoritmos, testes de corretude e comparação dos tempos de execução. |
+| [TP2 - Grafos](trabalhos/tp2-grafos/README.md) | Implementação de nove algoritmos e experimentos com caminhos mínimos em listas e matrizes de adjacência. |
+| [TP3 - Trie e frete por CEP](trabalhos/tp3-arvores-tries/README.md) | Aplicação Java que usa uma Trie para escolher regras por prefixo de CEP e calcular o frete. |
+
+Cada trabalho tem um README próprio com os comandos para compilar, executar e
+testar o código. Os programas Java ficam em `src/main/java` e os testes em
+`src/test/java` dentro da pasta de cada TP.
 
