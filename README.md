@@ -1,24 +1,25 @@
-# Algoritmos e Classificação de Dados (ACD)
+# Algoritmos e Classificação de Dados
 
-Repositório das atividades, trabalhos práticos e registros de estudo da disciplina.
+Este repositório reúne minhas atividades, trabalhos práticos e registros de estudo da disciplina de Algoritmos e Classificação de Dados (ACD).
 
 ## Organização
 
-| Pasta | Conteúdo |
-| --- | --- |
-| [Atividades](Atividades/) | Exercícios desenvolvidos durante o semestre. |
-| [trabalhos](trabalhos/) | Código, testes, dados e materiais de cada trabalho prático. |
-| [portfolio](portfolio/README.md) | Registros das atividades e do que foi aprendido. |
+- [Atividades](Atividades/): exercícios feitos ao longo da disciplina;
+- [trabalhos](trabalhos/): código, testes, dados e materiais dos trabalhos práticos;
+- [portfolio](portfolio/README.md): registros do que desenvolvi e aprendi.
 
-## Trabalhos práticos
+## Trabalhos
 
-| Trabalho | O que foi feito |
-| --- | --- |
-| [TP1 - Ordenação](trabalhos/tp1-ordenacao/README.md) | Implementação de dez algoritmos, testes de corretude e comparação dos tempos de execução. |
-| [TP2 - Grafos](trabalhos/tp2-grafos/README.md) | Implementação de nove algoritmos e experimentos com caminhos mínimos em listas e matrizes de adjacência. |
-| [TP3 - Trie e frete por CEP](trabalhos/tp3-arvores-tries/README.md) | Aplicação Java que usa uma Trie para escolher regras por prefixo de CEP e calcular o frete. |
+- [TP1 - Algoritmos de ordenação](trabalhos/tp1-ordenacao/README.md): implementamos dez algoritmos em Java, testamos se ordenam corretamente e comparamos os tempos de execução para diferentes entradas.
+- [TP2 - Grafos](trabalhos/tp2-grafos/README.md): implementamos nove algoritmos em Java e analisamos caminhos mínimos usando lista e matriz de adjacência.
+- [TP3 - Simulador de frete por CEP com Trie](trabalhos/tp3-arvores-tries/README.md): criamos uma aplicação em Java que lê regras de um arquivo CSV, usa uma Trie para encontrar a regra pelo prefixo do CEP e calcula o frete e o prazo.
 
-Cada trabalho tem um README próprio com os comandos para compilar, executar e
-testar o código. Os programas Java ficam em `src/main/java` e os testes em
-`src/test/java` dentro da pasta de cada TP.
+## Conteúdos estudados
 
+- Java
+- Orientação a objetos
+- Algoritmos de ordenação
+- Grafos
+- Trie
+- Análise de algoritmos
+- Testes e experimentos
